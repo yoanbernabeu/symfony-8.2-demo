@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+    <h1>Inscription au meetup Symfony 8.2</h1>
+    <p class="lead">Un formulaire classique, généré par Symfony.</p>
+
+    <div class="card">
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button type="submit">S'inscrire</button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

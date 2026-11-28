@@ -11,19 +11,18 @@
 # ------------------------------------------------------------------------------
 # Étape courante
 # ------------------------------------------------------------------------------
-STEP       := 01-exception-apres
-STEP_TITLE := Page d'exception · après (Symfony 8.2)
-STEP_URL   := /demo/exception
+STEP       := 02-forms-avant
+STEP_TITLE := Formulaires · avant (une classe FormType)
+STEP_URL   := /demo/form
 
 define STEP_NOTES
-Même erreur, seule la version a changé (composer.json : 8.1.* → 8.2.*).
-La vraie cause est dans l'en-tête, les 23 frames vendor sont repliées,
-les logs sont sous la trace, et « Copy as text » copie le tout.
+Un DTO src/Dto/EventRegistration.php
++ une classe src/Form/EventRegistrationType.php qui décrit chaque champ.
 endef
 export STEP_NOTES
 
 demo: ## Lance la démo de cette étape
-	@$(MAKE) --no-print-directory open PAGE=/demo/exception
+	@$(MAKE) --no-print-directory open PAGE=/demo/form
 
 # ------------------------------------------------------------------------------
 # Commun à toutes les étapes

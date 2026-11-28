@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription confirmée{% endblock %}
+
+{% block body %}
+    <h1>Merci {{ registration.name }} !</h1>
+    <p class="lead">Voici l'objet reçu par le contrôleur :</p>
+    <pre>{{ dump(registration) }}</pre>
+    <a class="button" href="{{ path('demo_form') }}">Nouvelle inscription</a>
+{% endblock %}
