@@ -11,13 +11,13 @@
 # ------------------------------------------------------------------------------
 # Étape courante
 # ------------------------------------------------------------------------------
-STEP       := 04-lock-apres
-STEP_TITLE := \#[Lock] · après (409 Conflict)
+STEP       := 04-lock-bonus
+STEP_TITLE := \#[Lock] · bonus (reprendre la main sur le conflit)
 STEP_URL   := /demo/lock
 
 define STEP_NOTES
-#[Lock('payment-{order}')] sur l'action : une seule requête à la fois.
-La deuxième reçoit un 409 immédiatement, un seul paiement.
+Un argument ?LockConflictedException $$conflict dans l'action :
+on renvoie un message propre au lieu du 409 brut.
 endef
 export STEP_NOTES
 
