@@ -6,6 +6,7 @@ use App\Billing\PaymentGateway;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\Lock;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class PaymentController extends AbstractController
@@ -17,6 +18,7 @@ final class PaymentController extends AbstractController
     }
 
     #[Route('/demo/lock/orders/{order}/pay', name: 'demo_lock_pay', methods: 'POST')]
+    #[Lock('payment-{order}')] // une seule requête à la fois par commande, sinon 409
     public function pay(int $order, PaymentGateway $gateway): JsonResponse
     {
         $gateway->charge($order, 49.0);

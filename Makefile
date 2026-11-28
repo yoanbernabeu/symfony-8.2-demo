@@ -11,13 +11,13 @@
 # ------------------------------------------------------------------------------
 # Étape courante
 # ------------------------------------------------------------------------------
-STEP       := 04-lock-avant
-STEP_TITLE := \#[Lock] · avant (le double clic qui paie deux fois)
+STEP       := 04-lock-apres
+STEP_TITLE := \#[Lock] · après (409 Conflict)
 STEP_URL   := /demo/lock
 
 define STEP_NOTES
-Le paiement prend 2 s. Deux requêtes simultanées = deux paiements.
-make demo envoie les deux requêtes depuis le terminal.
+#[Lock('payment-{order}')] sur l'action : une seule requête à la fois.
+La deuxième reçoit un 409 immédiatement, un seul paiement.
 endef
 export STEP_NOTES
 
