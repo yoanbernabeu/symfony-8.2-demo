@@ -11,20 +11,21 @@
 # ------------------------------------------------------------------------------
 # Étape courante
 # ------------------------------------------------------------------------------
-STEP       := 03-console-avant
-STEP_TITLE := Console · avant (deux commandes séparées)
+STEP       := 03-console-apres
+STEP_TITLE := Console · après (sous-commandes)
 STEP_URL   := 
 
 define STEP_NOTES
-Deux commandes, l'option --tenant déclarée deux fois.
-make demo lance : tenant:users:list --tenant=globex, puis l'import.
+Un groupe « tenant » dans une seule classe, une option --name partagée.
+Syntaxe à espaces : tenant --name=globex users list.
 endef
 export STEP_NOTES
 
 demo: ## Lance la démo de cette étape
-	$(CONSOLE) list tenant
-	$(CONSOLE) tenant:users:list --tenant=globex
-	$(CONSOLE) tenant:users:import data/new-users.csv --dry-run
+	$(CONSOLE) tenant --help
+	$(CONSOLE) tenant --name=globex users list
+	$(CONSOLE) tenant users import data/new-users.csv --dry-run
+	$(CONSOLE) cache clear
 
 # ------------------------------------------------------------------------------
 # Commun à toutes les étapes
