@@ -11,13 +11,14 @@
 # ------------------------------------------------------------------------------
 # Étape courante
 # ------------------------------------------------------------------------------
-STEP       := 01-exception-avant
-STEP_TITLE := Page d'exception · avant (Symfony 8.1)
+STEP       := 01-exception-apres
+STEP_TITLE := Page d'exception · après (Symfony 8.2)
 STEP_URL   := /demo/exception
 
 define STEP_NOTES
-Une facture qui plante pendant l'affichage d'un template Twig.
-Trois exceptions emboîtées : où est la vraie cause ? (tout en bas…)
+Même erreur, seule la version a changé (composer.json : 8.1.* → 8.2.*).
+La vraie cause est dans l'en-tête, les 23 frames vendor sont repliées,
+les logs sont sous la trace, et « Copy as text » copie le tout.
 endef
 export STEP_NOTES
 
