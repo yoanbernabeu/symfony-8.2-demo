@@ -11,21 +11,18 @@
 # ------------------------------------------------------------------------------
 # Étape courante
 # ------------------------------------------------------------------------------
-STEP       := 04-lock-bonus
-STEP_TITLE := \#[Lock] · bonus (reprendre la main sur le conflit)
-STEP_URL   := /demo/lock
+STEP       := 05-sudo-avant
+STEP_TITLE := Sudo mode · avant (connecté = accès à tout)
+STEP_URL   := /account
 
 define STEP_NOTES
-Un argument ?LockConflictedException $$conflict dans l'action :
-on renvoie un message propre au lieu du 409 brut.
+Connectez-vous (yoan / demo), puis « Changer mon email ».
+Connecté il y a 5 minutes ou 3 semaines : même accès.
 endef
 export STEP_NOTES
 
 demo: ## Lance la démo de cette étape
-	@curl -s -X POST -o /dev/null $(HOST)/demo/lock/reset
-	@echo "Deux paiements simultanés de la commande #42 (chacun prend 2 s) :"
-	@for i in 1 2; do ( r=$$(curl -s -X POST -w '\n%{http_code} %{time_total}' $(HOST)/demo/lock/orders/42/pay); meta=$$(echo "$$r" | tail -1); msg=$$(echo "$$r" | sed '$$d' | php -r '$$d = json_decode(stream_get_contents(STDIN), true); echo is_array($$d) ? ($$d["error"] ?? $$d["status"] ?? "") : "";'); echo "  Requête $$i → HTTP $${meta%% *} en $${meta##* }s$${msg:+ · $$msg}" ) & done; wait
-	@curl -s $(HOST)/demo/lock | grep -o 'Paiements enregistrés : [0-9]*' | sed 's/^/  /'
+	@$(MAKE) --no-print-directory open PAGE=/account
 
 # ------------------------------------------------------------------------------
 # Commun à toutes les étapes

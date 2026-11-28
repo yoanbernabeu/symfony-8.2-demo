@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte{% endblock %}
+
+{% block body %}
+    <h1>Mon compte</h1>
+    <p class="lead">Connecté en tant que <strong>{{ app.user.userIdentifier }}</strong>.</p>
+
+    <a class="card" href="{{ path('account_email') }}">
+        <span class="tag">Action sensible</span>
+        <h2>Changer mon email</h2>
+        <p>Celui qui contrôle l'email contrôle le compte (réinitialisation du mot de passe…).</p>
+    </a>
+{% endblock %}

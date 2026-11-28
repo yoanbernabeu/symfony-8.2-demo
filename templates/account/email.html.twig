@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Changer mon email{% endblock %}
+
+{% block body %}
+    <h1>Changer mon email</h1>
+    <p class="lead">Une action sensible : qui a le droit d'arriver ici ?</p>
+
+    <div class="card">
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button type="submit">Enregistrer</button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}
