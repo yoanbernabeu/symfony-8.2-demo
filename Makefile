@@ -11,13 +11,14 @@
 # ------------------------------------------------------------------------------
 # Étape courante
 # ------------------------------------------------------------------------------
-STEP       := 02-forms-avant
-STEP_TITLE := Formulaires · avant (une classe FormType)
+STEP       := 02-forms-apres
+STEP_TITLE := Formulaires · après (\#[AsFormType] + \#[FormField])
 STEP_URL   := /demo/form
 
 define STEP_NOTES
-Un DTO src/Dto/EventRegistration.php
-+ une classe src/Form/EventRegistrationType.php qui décrit chaque champ.
+La classe FormType a disparu : les attributs sont sur le DTO.
+Types devinés depuis le PHP : int → IntegerType, bool → CheckboxType,
+?\DateTimeImmutable → DateTimeType. Et un int laissé vide vaut 0 (empty_data deviné).
 endef
 export STEP_NOTES
 

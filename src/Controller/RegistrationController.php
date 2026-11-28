@@ -3,7 +3,6 @@
 namespace App\Controller;
 
 use App\Dto\EventRegistration;
-use App\Form\EventRegistrationType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,7 +14,7 @@ final class RegistrationController extends AbstractController
     public function register(Request $request): Response
     {
         $registration = new EventRegistration();
-        $form = $this->createForm(EventRegistrationType::class, $registration);
+        $form = $this->createForm(EventRegistration::class, $registration);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
