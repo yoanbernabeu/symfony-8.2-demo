@@ -3,8 +3,13 @@
 {% block title %}Connexion{% endblock %}
 
 {% block body %}
-    <h1>Connexion</h1>
-    <p class="lead">Utilisateur de démo : <strong>yoan</strong> / <strong>demo</strong></p>
+    {% if re_authentication %}
+        <h1>Confirmez votre identité</h1>
+        <p class="lead">Cette action est sensible : merci de saisir à nouveau votre mot de passe.</p>
+    {% else %}
+        <h1>Connexion</h1>
+        <p class="lead">Utilisateur de démo : <strong>yoan</strong> / <strong>demo</strong></p>
+    {% endif %}
 
     {% if error %}
         <div class="flash flash-error">{{ error.messageKey|trans(error.messageData, 'security') }}</div>

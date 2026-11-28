@@ -20,7 +20,7 @@ final class AccountController extends AbstractController
     }
 
     #[Route('/email', name: 'account_email')]
-    #[IsGranted('ROLE_USER')] // connecté il y a 5 minutes ou il y a 3 semaines : même accès
+    #[IsGranted('IS_AUTHENTICATED_RECENTLY')] // sinon, Symfony redemande le mot de passe
     public function changeEmail(Request $request): Response
     {
         $form = $this->createFormBuilder()

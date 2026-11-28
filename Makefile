@@ -11,13 +11,14 @@
 # ------------------------------------------------------------------------------
 # Étape courante
 # ------------------------------------------------------------------------------
-STEP       := 05-sudo-avant
-STEP_TITLE := Sudo mode · avant (connecté = accès à tout)
+STEP       := 05-sudo-apres
+STEP_TITLE := Sudo mode · après (IS_AUTHENTICATED_RECENTLY)
 STEP_URL   := /account
 
 define STEP_NOTES
-Connectez-vous (yoan / demo), puis « Changer mon email ».
-Connecté il y a 5 minutes ou 3 semaines : même accès.
+Pour la démo, « récemment » = 30 s (2 h par défaut).
+Connectez-vous, attendez 30 s, cliquez « Changer mon email » :
+Symfony redemande le mot de passe (identifiant prérempli) puis revient.
 endef
 export STEP_NOTES
 

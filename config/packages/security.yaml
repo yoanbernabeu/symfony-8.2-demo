@@ -1,4 +1,7 @@
 security:
+    # Sudo mode : "récemment" = moins de 30 secondes pour la démo (défaut : 7200 s, soit 2 h)
+    recent_authentication_lifetime: 30
+
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
 
