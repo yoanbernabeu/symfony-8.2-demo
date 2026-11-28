@@ -11,19 +11,20 @@
 # ------------------------------------------------------------------------------
 # Étape courante
 # ------------------------------------------------------------------------------
-STEP       := 02-forms-apres
-STEP_TITLE := Formulaires · après (\#[AsFormType] + \#[FormField])
-STEP_URL   := /demo/form
+STEP       := 03-console-avant
+STEP_TITLE := Console · avant (deux commandes séparées)
+STEP_URL   := 
 
 define STEP_NOTES
-La classe FormType a disparu : les attributs sont sur le DTO.
-Types devinés depuis le PHP : int → IntegerType, bool → CheckboxType,
-?\DateTimeImmutable → DateTimeType. Et un int laissé vide vaut 0 (empty_data deviné).
+Deux commandes, l'option --tenant déclarée deux fois.
+make demo lance : tenant:users:list --tenant=globex, puis l'import.
 endef
 export STEP_NOTES
 
 demo: ## Lance la démo de cette étape
-	@$(MAKE) --no-print-directory open PAGE=/demo/form
+	$(CONSOLE) list tenant
+	$(CONSOLE) tenant:users:list --tenant=globex
+	$(CONSOLE) tenant:users:import data/new-users.csv --dry-run
 
 # ------------------------------------------------------------------------------
 # Commun à toutes les étapes
