@@ -11,18 +11,18 @@
 # ------------------------------------------------------------------------------
 # Étape courante
 # ------------------------------------------------------------------------------
-STEP       := 00-init
-STEP_TITLE := Le socle (Symfony 8.1)
-STEP_URL   := /
+STEP       := 01-exception-avant
+STEP_TITLE := Page d'exception · avant (Symfony 8.1)
+STEP_URL   := /demo/exception
 
 define STEP_NOTES
-Une app Symfony 8.1 minimale : accueil, connexion (yoan / demo).
-Pas de base de données : l'utilisateur est en mémoire.
+Une facture qui plante pendant l'affichage d'un template Twig.
+Trois exceptions emboîtées : où est la vraie cause ? (tout en bas…)
 endef
 export STEP_NOTES
 
 demo: ## Lance la démo de cette étape
-	@$(MAKE) --no-print-directory open PAGE=/
+	@$(MAKE) --no-print-directory open PAGE=/demo/exception
 
 # ------------------------------------------------------------------------------
 # Commun à toutes les étapes

@@ -3,4 +3,10 @@
 {% block body %}
     <h1>Symfony 8.2 : 5 nouveautés</h1>
     <p class="lead">Symfony {{ constant('Symfony\\Component\\HttpKernel\\Kernel::VERSION') }} · une démo par nouveauté, un tag git par étape.</p>
+
+    <a class="card" href="{{ path('demo_exception') }}">
+        <span class="tag">1 · Page d'exception</span>
+        <h2>Générer une facture… qui plante</h2>
+        <p>Une erreur pendant l'affichage d'un template Twig : comparez la page d'erreur avant et après 8.2.</p>
+    </a>
 {% endblock %}

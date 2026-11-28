@@ -1,0 +1,8 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Facture {{ number }}{% endblock %}
+
+{% block body %}
+    <h1>Facture {{ number }}</h1>
+    {{ include('invoice/_summary.html.twig') }}
+{% endblock %}
