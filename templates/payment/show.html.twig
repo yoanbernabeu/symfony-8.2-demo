@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Paiement{% endblock %}
+
+{% block body %}
+    <h1>Commande #{{ order }} · 49,00 €</h1>
+    <p class="lead">Le paiement prend 2 secondes. Que se passe-t-il si on clique deux fois ?</p>
+
+    <div class="card">
+        <button id="pay-once">Payer</button>
+        <button id="pay-twice" class="secondary" style="margin-left: 10px;">Simuler un double clic</button>
+        <ul id="results" style="color: var(--text); margin-top: 18px;"></ul>
+    </div>
+
+    <div class="card">
+        <h2>Paiements enregistrés : {{ payments|length }}</h2>
+        {% if payments %}<pre>{{ payments|join("\n") }}</pre>{% endif %}
+        <form method="post" action="{{ path('demo_lock_reset') }}" style="margin-top: 12px;">
+            <button class="secondary">Remettre à zéro</button>
+        </form>
+    </div>
+
+    <script>
+        const url = {{ path('demo_lock_pay', {order: order})|json_encode|raw }};
+        const results = document.getElementById('results');
+
+        async function pay(label) {
+            const started = performance.now();
+            const response = await fetch(url, { method: 'POST' });
+            const body = await response.text();
+            let message = response.statusText;
+            try { message = JSON.parse(body).status ?? JSON.parse(body).error ?? message; } catch {}
+            const li = document.createElement('li');
+            li.textContent = `${label} → HTTP ${response.status} · ${message} (${Math.round(performance.now() - started)} ms)`;
+            li.style.color = response.ok ? 'var(--accent)' : 'var(--danger)';
+            results.append(li);
+        }
+
+        async function run(count) {
+            results.innerHTML = '';
+            await Promise.all(Array.from({ length: count }, (_, i) => pay(`Requête ${i + 1}`)));
+            setTimeout(() => location.reload(), 1500);
+        }
+
+        document.getElementById('pay-once').addEventListener('click', () => run(1));
+        document.getElementById('pay-twice').addEventListener('click', () => run(2));
+    </script>
+{% endblock %}

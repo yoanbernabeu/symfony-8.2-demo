@@ -11,21 +11,21 @@
 # ------------------------------------------------------------------------------
 # Étape courante
 # ------------------------------------------------------------------------------
-STEP       := 03-console-apres
-STEP_TITLE := Console · après (sous-commandes)
-STEP_URL   := 
+STEP       := 04-lock-avant
+STEP_TITLE := \#[Lock] · avant (le double clic qui paie deux fois)
+STEP_URL   := /demo/lock
 
 define STEP_NOTES
-Un groupe « tenant » dans une seule classe, une option --name partagée.
-Syntaxe à espaces : tenant --name=globex users list.
+Le paiement prend 2 s. Deux requêtes simultanées = deux paiements.
+make demo envoie les deux requêtes depuis le terminal.
 endef
 export STEP_NOTES
 
 demo: ## Lance la démo de cette étape
-	$(CONSOLE) tenant --help
-	$(CONSOLE) tenant --name=globex users list
-	$(CONSOLE) tenant users import data/new-users.csv --dry-run
-	$(CONSOLE) cache clear
+	@curl -s -X POST -o /dev/null $(HOST)/demo/lock/reset
+	@echo "Deux paiements simultanés de la commande #42 (chacun prend 2 s) :"
+	@for i in 1 2; do ( r=$$(curl -s -X POST -w '\n%{http_code} %{time_total}' $(HOST)/demo/lock/orders/42/pay); meta=$$(echo "$$r" | tail -1); msg=$$(echo "$$r" | sed '$$d' | php -r '$$d = json_decode(stream_get_contents(STDIN), true); echo is_array($$d) ? ($$d["error"] ?? $$d["status"] ?? "") : "";'); echo "  Requête $$i → HTTP $${meta%% *} en $${meta##* }s$${msg:+ · $$msg}" ) & done; wait
+	@curl -s $(HOST)/demo/lock | grep -o 'Paiements enregistrés : [0-9]*' | sed 's/^/  /'
 
 # ------------------------------------------------------------------------------
 # Commun à toutes les étapes

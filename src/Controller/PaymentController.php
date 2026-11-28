@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Controller;
+
+use App\Billing\PaymentGateway;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+final class PaymentController extends AbstractController
+{
+    #[Route('/demo/lock', name: 'demo_lock', methods: 'GET')]
+    public function show(PaymentGateway $gateway): Response
+    {
+        return $this->render('payment/show.html.twig', ['order' => 42, 'payments' => $gateway->payments()]);
+    }
+
+    #[Route('/demo/lock/orders/{order}/pay', name: 'demo_lock_pay', methods: 'POST')]
+    public function pay(int $order, PaymentGateway $gateway): JsonResponse
+    {
+        $gateway->charge($order, 49.0);
+
+        return $this->json(['status' => 'Paiement accepté']);
+    }
+
+    #[Route('/demo/lock/reset', name: 'demo_lock_reset', methods: 'POST')]
+    public function reset(PaymentGateway $gateway): Response
+    {
+        $gateway->reset();
+
+        return $this->redirectToRoute('demo_lock');
+    }
+}
